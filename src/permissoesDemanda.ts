@@ -2,9 +2,11 @@
 // Verifica o perfil autenticado e o vínculo do usuário com o projeto.
 import { executarQuery } from "./bancoOracle.js";
 
+// Permissões de cada perfil, conforme o item 2.1 do Documento de Escopo.
+// "criar_projeto" é um extra do time (o escopo permite projetos inseridos direto no banco).
 const PERMISSOES = {
-    administrador: ["criar_demanda", "editar_demanda", "alterar_status", "cancelar_demanda", "comentar"],
-    lider: ["criar_demanda", "editar_demanda", "alterar_status", "cancelar_demanda", "comentar"],
+    administrador: ["ver_usuarios", "criar_projeto", "criar_demanda", "editar_demanda", "alterar_status", "cancelar_demanda", "comentar"],
+    lider: ["criar_projeto", "criar_demanda", "editar_demanda", "alterar_status", "cancelar_demanda", "comentar"],
     membro: ["alterar_status", "comentar"]
 };
 

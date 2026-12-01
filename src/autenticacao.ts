@@ -57,6 +57,8 @@ export async function autenticar(req, res, next) {
         );
         if (!resultado.rows[0]) return res.status(401).json(naoLogado);
         req.usuario = resultado.rows[0];
+        // Normaliza o perfil para as comparações ("Administrador " vira "administrador").
+        req.usuario.perfil = String(req.usuario.perfil || "").trim().toLowerCase();
         return next();
     } catch (erro) {
         console.error("Erro ao autenticar:", erro.code || erro.message);
