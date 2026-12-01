@@ -1,6 +1,6 @@
 // Autor: Luis Travaglini
-// Reunião 4 — API Backend do sistema TRAK.
-// Este arquivo contém as rotas de listagem de projetos e cadastro de demandas.
+// Rotas de projetos e cadastro e edição de demandas, com validações e permissões.
+// Consulta a BrasilAPI para verificar feriados nacionais nos prazos informados.
 
 import { Router } from "express";
 import { buscarProjetos, buscarProjetosDoUsuario, buscarUsuariosCadastro, buscarDemandaCadastro, gravarDemanda, atualizarDemandaComHistorico } from "./demandaBanco.js";
@@ -32,13 +32,11 @@ function dataValida(data) {
         && dataConvertida.getUTCDate() === dia;
 }
 
-// Lista os projetos de teste disponíveis para cadastrar uma demanda.
 router.get("/projetos", async (req, res) => {
     try { return res.status(200).json(await buscarProjetosDoUsuario(req.usuario)); }
     catch (erro) { console.error("Erro ao consultar projetos:", erro.code); return res.status(503).json({ erro: "Não foi possível consultar os projetos no banco." }); }
 });
 
-// Estas consultas atendem à tela de cadastro enquanto as demais telas são integradas.
 router.get("/cadastro/usuarios", async (req, res) => {
     try { return res.json(await buscarUsuariosCadastro()); }
     catch (erro) { console.error("Erro ao consultar usuários:", erro.code); return res.status(503).json({ erro: "Não foi possível consultar os responsáveis no banco." }); }
@@ -56,7 +54,6 @@ router.get("/cadastro/demandas/:id", async (req, res) => {
     } catch (erro) { console.error("Erro ao consultar demanda:", erro.code); return res.status(503).json({ erro: "Não foi possível consultar a demanda no banco." }); }
 });
 
-// A BrasilAPI informa os feriados nacionais do ano do prazo.
 async function verificarFeriado(prazo) {
     const resposta = await fetch(`https://brasilapi.com.br/api/feriados/v1/${prazo.slice(0, 4)}`, {
         signal: AbortSignal.timeout(8000)
@@ -66,7 +63,6 @@ async function verificarFeriado(prazo) {
     return feriados.find((feriado) => feriado.date === prazo);
 }
 
-// Cadastro e edição compartilham as mesmas validações no servidor.
 async function salvarDemanda(req, res) {
     const id = req.method === "PUT" ? Number(req.params.id) : null;
     if (id !== null && (!Number.isInteger(id) || id < 1)) return res.status(400).json({ erro: "ID de demanda inválido." });

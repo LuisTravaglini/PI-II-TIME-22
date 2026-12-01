@@ -1,6 +1,6 @@
 // Autor: Luis Travaglini
-// Preparação da conexão compartilhada com o banco Oracle da equipe.
-// As credenciais devem ser definidas no ambiente e nunca no código.
+// Configura a conexão Oracle por variáveis de ambiente e executa consultas e transações.
+// Também converte nomes de campos para camelCase; credenciais não devem ficar no código.
 import oracledb from "oracledb";
 
 export async function conectarOracle() {
@@ -15,9 +15,6 @@ export async function conectarOracle() {
     });
 }
 
-// Acrescentado para o detalhesROTA.js 
-
-// Converte { PROJETO_ID: 1 } em { projetoId: 1 }, o formato que as telas usam.
 export function paraCamel(linha: Record<string, unknown>): Record<string, any> {
     const novo: Record<string, any> = {};
     for (const [chave, valor] of Object.entries(linha)) {
@@ -27,7 +24,6 @@ export function paraCamel(linha: Record<string, unknown>): Record<string, any> {
     return novo;
 }
 
-// Executa um comando, confirma (commit) e sempre fecha a conexão.
 export async function executarQuery(sql: string, binds: oracledb.BindParameters = []) {
     const conexao = await conectarOracle();
     try {
@@ -40,8 +36,6 @@ export async function executarQuery(sql: string, binds: oracledb.BindParameters 
     }
 }
 
-// Executa vários comandos como uma unidade: ou todos dão certo, ou nenhum.
-// comandos = [[sql, binds], [sql, binds], ...]
 export async function executarTransacao(comandos) {
     const conexao = await conectarOracle();
     try {

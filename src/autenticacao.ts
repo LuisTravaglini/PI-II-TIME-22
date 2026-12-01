@@ -1,5 +1,6 @@
 // Autor: Luís Felipe Travaglini
-// Protege senhas com scrypt e identifica o usuário por token assinado.
+// Protege senhas com scrypt, aceita temporariamente senhas antigas de teste,
+// valida tokens assinados e normaliza o perfil do usuário autenticado.
 import crypto from "node:crypto";
 import { executarQuery } from "./bancoOracle.js";
 
@@ -19,7 +20,6 @@ export function senhaConfere(senha, guardada) {
         if (partes.length !== 3 || !/^[a-f0-9]{32}$/.test(partes[1]) || !/^[a-f0-9]{128}$/.test(partes[2])) return false;
         return crypto.timingSafeEqual(crypto.scryptSync(senha, partes[1], 64), Buffer.from(partes[2], "hex"));
     }
-    // Compatibilidade temporária com as senhas de teste já cadastradas.
     const a = Buffer.from(senha);
     const b = Buffer.from(guardada);
     return a.length === b.length && crypto.timingSafeEqual(a, b);
@@ -57,7 +57,6 @@ export async function autenticar(req, res, next) {
         );
         if (!resultado.rows[0]) return res.status(401).json(naoLogado);
         req.usuario = resultado.rows[0];
-        // Normaliza o perfil para as comparações ("Administrador " vira "administrador").
         req.usuario.perfil = String(req.usuario.perfil || "").trim().toLowerCase();
         return next();
     } catch (erro) {

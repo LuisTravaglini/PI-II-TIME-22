@@ -1,4 +1,5 @@
 <!-- Autores: Luis Felippe Travaglini (layout) e Arthur Alves Raymundi - 26000661 (integração com a API, Reunião 5) -->
+<!-- Tela de listagem de demandas com busca, filtros, ordenação e mensagens da API. -->
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -37,7 +38,6 @@
             <a href="cadastro-demanda.html" class="btn-primario nova-demanda">+ Nova demanda</a>
         </section>
 
-        <!-- Os valores dos selects são os mesmos que a API aceita em GET /demandas -->
         <section class="controles-listagem">
             <div class="controles-titulo">
                 <h2>Buscar e filtrar</h2>
@@ -79,7 +79,6 @@
             </div>
         </section>
 
-        <!-- Erros devolvidos pela API (400, 503...) aparecem aqui -->
         <p id="erro-api" class="mensagem-erro" role="alert"></p>
 
         <section class="area-dados">
@@ -102,7 +101,6 @@
                         <th>Ações</th>
                     </tr>
                 </thead>
-                <!-- As linhas são montadas pelo listagem.js com os dados do banco -->
                 <tbody>
                 </tbody>
             </table>

@@ -1,6 +1,7 @@
 // FEITO POR: Luis Felippe Travaglini
 // Tela: Cadastro e edição de demanda.
-// Valida título, descrição, seleções obrigatórias e prazo previsto.
+// Valida o formulário, carrega projetos e responsáveis e envia os dados à API.
+// O parâmetro id na URL identifica a demanda para edição.
 
 const formulario = document.querySelector("#formDemanda");
 
@@ -124,7 +125,6 @@ formulario.addEventListener("submit", async function (event) {
         return;
     }
 
-    // Mesmo nome de armazenamento e header combinados com o login do grupo.
     let usuario;
     try {
         usuario = JSON.parse(sessionStorage.getItem("usuario") || localStorage.getItem("usuario") || "null");
@@ -159,7 +159,6 @@ formulario.addEventListener("submit", async function (event) {
     }
 });
 
-// O parâmetro ?id= identifica a demanda quando a tela é aberta para edição.
 const idDemanda = new URLSearchParams(window.location.search).get("id");
 
 function mostrarResultado(mensagem, erro = false) {

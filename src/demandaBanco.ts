@@ -1,5 +1,6 @@
 // Autor: Luis Travaglini
-// Consultas Oracle usadas pelo cadastro e pela edição de demandas.
+// Consultas Oracle para cadastro e edição de demandas, acesso a projetos e usuários.
+// Salva a edição e seu histórico na mesma transação.
 import oracledb from "oracledb";
 import { conectarOracle } from "./bancoOracle.js";
 import { registrarHistoricoEdicao } from "./historicoDemanda.js";
@@ -18,7 +19,6 @@ export async function buscarProjetos() {
     } finally { await conexao.close(); }
 }
 
-// Administrador vê todos os projetos; os demais, apenas os vinculados.
 export async function buscarProjetosDoUsuario(usuario) {
     const conexao = await conectarOracle();
     try {
@@ -50,7 +50,6 @@ export async function buscarDemandaCadastro(id) {
     } finally { await conexao.close(); }
 }
 
-// Atualização e histórico são confirmados juntos; se houver erro, nada é salvo.
 export async function atualizarDemandaComHistorico(dados, id, usuarioId) {
     const conexao = await conectarOracle();
     try {

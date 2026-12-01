@@ -1,4 +1,5 @@
-/* Layout original: João Pedro Cayres Villela. Reformulação do layout e das cores da listagem: Luís Felippe Travaglini. */
+/* Layout original: João Pedro Cayres Villela. Reformulação do layout e das cores: Luís Felippe Travaglini.
+   Estilos da listagem de demandas, incluindo navegação, filtros, resultados e responsividade. */
 * {
     box-sizing: border-box;
 }
