@@ -4,18 +4,14 @@ import { Router } from "express";
 import oracledb from "oracledb";
 import { conectarOracle } from "./bancoOracle.js";
 import { buscarUsuariosCadastro } from "./demandaBanco.js";
+import { exigirPermissaoDemanda } from "./permissoesDemanda.js";
 
 const router = Router();
 
-const PERFIS_QUE_CRIAM = ["administrador", "lider"];
 const TAMANHO_MINIMO = 3;
 const TAMANHO_MAXIMO = 150; // mesmo limite da coluna projetos.nome
 
-router.post("/projetos", async (req, res) => {
-    if (!req.usuario) return res.status(401).json({ erro: "Faça login para continuar." });
-    if (!PERFIS_QUE_CRIAM.includes(req.usuario.perfil)) {
-        return res.status(403).json({ erro: "Seu perfil não tem permissão para criar projetos." });
-    }
+router.post("/projetos", exigirPermissaoDemanda("criar_projeto"), async (req, res) => {
 
     const { nome, membros } = req.body || {};
 

@@ -3,6 +3,7 @@
 import { Router } from "express";
 import { executarQuery } from "./bancoOracle.js";
 import { autenticar, gerarHash, gerarToken, senhaConfere } from "./autenticacao.js";
+import { exigirPermissaoDemanda } from "./permissoesDemanda.js";
 
 const router = Router();
 
@@ -27,6 +28,7 @@ router.post("/login", async (req, res) => {
                 { senha: gerarHash(String(senha)), id: usuario.id });
         }
         const { senha: _senha, ...semSenha } = usuario;
+        semSenha.perfil = String(semSenha.perfil || "").trim().toLowerCase();
         return res.status(200).json({ usuario: semSenha, token: gerarToken(usuario.id) });
     } catch (erro) {
         console.error("Erro no login:", erro.message);
@@ -35,10 +37,7 @@ router.post("/login", async (req, res) => {
 });
 
 
-router.get("/usuarios", autenticar, async (req, res) => {
-    if (req.usuario.perfil !== "administrador") {
-        return res.status(403).json({ erro: "Somente o Administrador pode listar os usuários." });
-    }
+router.get("/usuarios", autenticar, exigirPermissaoDemanda("ver_usuarios"), async (req, res) => {
     try {
         const resultado = await executarQuery(`SELECT id AS "id", nome AS "nome", email AS "email", perfil AS "perfil" FROM usuarios ORDER BY nome`);
         return res.status(200).json(resultado.rows);
