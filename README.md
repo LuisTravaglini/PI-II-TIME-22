@@ -9,11 +9,11 @@ Projeto Integrador II de Engenharia de Software da PUC-Campinas. O TRAK organiza
 - João Pedro Cayres Villela — detalhes, comentários e histórico.
 - Luís Felipe Travaglini — cadastro e edição de demanda, autenticação e conexão Oracle.
 
-Os nomes e a divisão devem ser conferidos pelo grupo antes da entrega.
+As responsabilidades indicam as principais contribuições de cada integrante; outros arquivos podem ter colaboração registrada em seus cabeçalhos e no histórico do Git.
 
 ## Estado do projeto
 
-As telas e as rotas utilizam o Oracle, mas o grupo ainda precisa concluir a verificação da integração, dos vínculos e das permissões. O fluxo completo deve ser testado no banco da equipe antes da banca. Há erros de compilação TypeScript pendentes; não se deve considerar um `npm start` bem-sucedido como prova de que o `build` terminou corretamente.
+As telas e as rotas utilizam o Oracle, mas o fluxo completo, os vínculos e as permissões devem ser verificados no banco da equipe antes da banca. Em uma verificação anterior houve erros de compilação TypeScript; confirme que `npm run build` termina sem erros na versão utilizada.
 
 O cadastro e a edição consultam a BrasilAPI para impedir prazo em feriado nacional. A disponibilidade do serviço externo é necessária quando há prazo informado.
 
@@ -33,11 +33,19 @@ O cadastro e a edição consultam a BrasilAPI para impedir prazo em feriado naci
 4. Em um **esquema de testes vazio**, prepare as tabelas e os dados utilizando `banco/criacao.sql`, `banco/carga_inicial.sql` e `banco/carga_demandas.sql`, nessa ordem, após revisar os scripts com a equipe. Não execute novamente a criação ou a carga em um banco existente sem verificar os dados.
 5. Execute `npm run build` e depois `npm start`. Abra `http://localhost:3000/login.html`. Para desenvolvimento, use `npm run dev`.
 
-Mantenha a VPN e o servidor ativos durante os testes. Abra as páginas pelo endereço `http://localhost:3000`, não diretamente como arquivos `file://`. Se a conexão com Oracle expirar, teste a VPN e o acesso ao banco no SQL Developer. A correção dos erros TypeScript de tipos do Node continua pendente nesta versão; se o `build` falhar, os arquivos em `dist` podem não refletir as últimas alterações.
+Mantenha a VPN e o servidor ativos durante os testes. Abra as páginas pelo endereço `http://localhost:3000`, não diretamente como arquivos `file://`. Se a conexão com Oracle expirar, teste a VPN e o acesso ao banco no SQL Developer. Se o `build` falhar, os arquivos em `dist` podem não refletir as últimas alterações; resolva os erros antes de executar os testes.
 
 ### Dados de demonstração
 
-Em um esquema de testes vazio, `banco/carga_inicial.sql` inclui contas fictícias de administrador, líder e membro. Essas credenciais são apenas para testes e estão no script; confirme com a equipe se a carga foi aplicada no banco compartilhado. Não execute as cargas novamente em um banco já utilizado sem verificar os dados.
+Em um esquema de testes vazio, `banco/carga_inicial.sql` inclui as contas fictícias abaixo. Confirme com a equipe se a carga foi aplicada ao banco compartilhado; não execute as cargas novamente em um banco já utilizado sem verificar os dados.
+
+| Perfil | E-mail | Senha de teste |
+| --- | --- | --- |
+| Administrador | `admin@teste.invalid` | `Teste@123` |
+| Líder | `lider@teste.invalid` | `Teste@123` |
+| Membro | `membro@teste.invalid` | `Teste@123` |
+
+Essas credenciais são apenas para demonstração, não para produção. Os vínculos de projeto necessários para os testes devem ser conferidos no banco.
 
 Os scripts incluem a tabela de vínculo entre usuário e projeto, mas o esquema do banco escolhido precisa estar atualizado e os vínculos e permissões ainda precisam ser testados em conjunto. Sem a tabela `usuarios_projetos`, consultas que dependem dela não funcionarão. Os dados de teste devem ser conferidos no banco escolhido; não use contas de teste em produção.
 
@@ -63,6 +71,16 @@ As demandas seguem o ciclo Aberta → Em andamento → Em revisão → Concluíd
 - `POST /projetos`: criação de projeto por administrador ou líder.
 
 As rotas protegidas utilizam `Authorization: Bearer <token>`; a integração e as regras de autorização de cada rota devem ser conferidas com o grupo.
+
+## Roteiro básico de verificação
+
+1. Conecte a VPN, confirme o acesso ao Oracle e execute `npm run build` e `npm start`.
+2. Faça login e confira o dashboard e a listagem. Teste filtros, busca e ordenação.
+3. Como administrador ou líder com acesso ao projeto, cadastre uma demanda válida; atualize a página e confira os dados no banco.
+4. Edite a demanda e confira o histórico. Teste uma data de feriado nacional e uma transição de status inválida.
+5. Entre como membro e confira os limites de permissão e os dados visíveis. Registre os resultados e eventuais erros para a equipe.
+
+Os testes exigem dados e vínculos adequados no Oracle; a consulta de feriados exige acesso à BrasilAPI. Não envie senhas ou o `.env` ao repositório.
 
 ## Tecnologias
 
