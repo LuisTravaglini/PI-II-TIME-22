@@ -48,7 +48,11 @@ export async function buscarDemandasLista(filtros, usuario) {
     const parametros: Record<string, string | number> = {};
 
     // Líder e Membro só enxergam demandas dos projetos a que estão vinculados.
-    if (usuario.perfil !== "administrador") {
+    // O Membro também enxerga as demandas atribuídas a ele (item 2.1.3 do escopo).
+    if (usuario.perfil === "membro") {
+        condicoes.push("(d.projeto_id IN (SELECT projeto_id FROM usuarios_projetos WHERE usuario_id = :usuarioLogado) OR d.responsavel_id = :usuarioLogado)");
+        parametros.usuarioLogado = usuario.id;
+    } else if (usuario.perfil !== "administrador") {
         condicoes.push("d.projeto_id IN (SELECT projeto_id FROM usuarios_projetos WHERE usuario_id = :usuarioLogado)");
         parametros.usuarioLogado = usuario.id;
     }
@@ -102,9 +106,12 @@ export async function buscarDemandasLista(filtros, usuario) {
 // As contas (totais por status, prioridade etc.) continuam no dashboardROTA.js.
 export async function buscarDemandasDashboard(usuario) {
     const filtrar = usuario.perfil !== "administrador";
-    const where = filtrar
-        ? "WHERE projeto_id IN (SELECT projeto_id FROM usuarios_projetos WHERE usuario_id = :usuarioLogado)"
-        : "";
+    let where = "";
+    if (usuario.perfil === "membro") {
+        where = "WHERE (projeto_id IN (SELECT projeto_id FROM usuarios_projetos WHERE usuario_id = :usuarioLogado) OR responsavel_id = :usuarioLogado)";
+    } else if (filtrar) {
+        where = "WHERE projeto_id IN (SELECT projeto_id FROM usuarios_projetos WHERE usuario_id = :usuarioLogado)";
+    }
     return consultar(`SELECT id AS "id", titulo AS "titulo", tipo AS "tipo",
         prioridade AS "prioridade", status AS "status",
         TO_CHAR(prazo, 'YYYY-MM-DD') AS "prazo"
