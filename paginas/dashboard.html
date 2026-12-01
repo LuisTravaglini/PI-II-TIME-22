@@ -1,118 +1,94 @@
 <!-- FEITO POR: Arthur Alves Raymundi - 26000661 -->
+<!-- Tela de dashboard. Usa o mesmo cabeçalho e estilo base da listagem (listagem.css). -->
 <!DOCTYPE html>
 <html lang="pt-BR">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | TRAK</title>
 
+    <!-- listagem.css: cabeçalho, fundo, títulos e botões iguais aos da tela de Demandas -->
+    <link rel="stylesheet" href="listagem.css">
     <link rel="stylesheet" href="dashboard.css">
-
-    <title>Dashboard</title>
+    <!-- Guarda de login: sem token volta ao login.html e manda o token em todo fetch -->
+    <script src="auth.js"></script>
+    <!-- Busca os indicadores em GET /dashboard e preenche esta página -->
+    <script src="dashboard.js" defer></script>
 </head>
-
 <body>
 
-    <div class="secao">
-
-        <div class="cabecalho-topo">
-            <img src="TRAK_LOGO_cortada.png" alt="Logo do sistema" class="logo">
-            <!-- Menu centralizado -->
-            <nav class="menu">
-                <a href="dashboard.html" class="ativo">Dashboard</a>
+    <header class="cabecalho">
+        <div class="cabecalho-conteudo">
+            <a class="marca" href="dashboard.html" aria-label="TRAK - Dashboard">
+                <img src="TRAK_LOGO_cortada.png" alt="TRAK">
+            </a>
+            <nav aria-label="Navegação principal">
+                <a href="dashboard.html" class="ativo" aria-current="page">Dashboard</a>
                 <a href="listagem_demanda.html">Demandas</a>
-                <a href="projetos.html">Projetos</a>
+                <a href="criar_projeto.html">Projetos</a>
             </nav>
-            <span class="espaco-logo"></span>
+            <a href="login.html" class="usuario" onclick="TRAK_AUTH.sair(); return false;">Sair</a>
         </div>
-        <h2>Dashboard de demandas</h2>
+    </header>
+
+    <main>
+        <section class="cabecalho-pagina">
+            <div>
+                <p class="caminho">Dashboard / <span>Visão geral</span></p>
+                <h1>Dashboard</h1>
+                <p class="subtitulo">Acompanhe os números das demandas cadastradas.</p>
+            </div>
+            <a href="cadastro-demanda.html" class="btn-primario" id="linkNovaDemanda">+ Nova demanda</a>
+        </section>
+
         <!-- Mensagem de erro da API (fica vazia quando dá tudo certo) -->
         <p id="erroDashboard" class="mensagem-erro" role="alert"></p>
 
-        <div class="cards-resumo">
-
+        <section class="cards-resumo">
             <div class="card-resumo">
                 <p class="valor" id="valorTotal">-</p>
                 <p class="rotulo">Total</p>
             </div>
-
             <div class="card-resumo">
                 <p class="valor" id="valorAbertas">-</p>
                 <p class="rotulo">Abertas</p>
             </div>
-
             <div class="card-resumo">
                 <p class="valor" id="valorAndamento">-</p>
                 <p class="rotulo">Em andamento</p>
             </div>
-
             <div class="card-resumo">
                 <p class="valor" id="valorRevisao">-</p>
                 <p class="rotulo">Em revisão</p>
             </div>
-
             <div class="card-resumo">
                 <p class="valor" id="valorConcluidas">-</p>
                 <p class="rotulo">Concluídas</p>
             </div>
-
             <div class="card-resumo">
                 <p class="valor" id="valorCanceladas">-</p>
                 <p class="rotulo">Canceladas</p>
             </div>
+        </section>
 
-        </div>
-
-    </div>
-
-
-    <div class="secao">
-
-        <div class="graficos">
-
+        <section class="grade-paineis">
             <div class="painel">
-                <h3>Por prioridade</h3>
-
+                <h2>Por prioridade</h2>
                 <div id="barrasPrioridade"></div>
-
             </div>
-
             <div class="painel">
-                <h3>Por tipo</h3>
-
+                <h2>Por tipo</h2>
                 <div id="barrasTipo"></div>
-
             </div>
-
-        </div>
-
-    </div>
-
-
-    <div class="secao">
-
-        <div class="destaques">
-
             <div class="painel">
-
-                <h3>Críticas em aberto</h3>
-
+                <h2>Críticas em aberto</h2>
                 <div id="listaCriticas"></div>
-
             </div>
-
-        <div class="painel">
-
-            <h3>Próximas do prazo</h3>
-
-            <div id="listaPrazo"></div>
-
-        </div>
-
-        </div>
-
-    </div>
-    <!-- Busca os indicadores em GET /dashboard e preenche esta página -->
-    <script src="dashboard.js"></script>
+            <div class="painel">
+                <h2>Próximas do prazo</h2>
+                <div id="listaPrazo"></div>
+            </div>
+        </section>
+    </main>
 </body>
 </html>

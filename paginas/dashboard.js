@@ -159,12 +159,16 @@ function preencherCabecalho() {
     const usuario = window.TRAK_AUTH ? TRAK_AUTH.usuario() : null;
     if (!usuario) return;
 
-    document.querySelector("#usuarioNome").textContent = usuario.nome;
-    document.querySelector("#usuarioPerfil").textContent = nomesPerfil[usuario.perfil] || usuario.perfil;
+    // Cada elemento só é mexido se existir no HTML. Se o cabeçalho mudar e um id sumir,
+    // a página continua funcionando (antes, um id ausente travava o dashboard inteiro).
+    const nome = document.querySelector("#usuarioNome");
+    const perfil = document.querySelector("#usuarioPerfil");
+    if (nome) nome.textContent = usuario.nome;
+    if (perfil) perfil.textContent = nomesPerfil[usuario.perfil] || usuario.perfil;
 
     if (usuario.perfil === "membro") {
-        document.querySelector("#linkNovaDemanda").remove();
-        document.querySelector("#linkNovoProjeto").remove();
+        document.querySelector("#linkNovaDemanda")?.remove();
+        document.querySelector("#linkNovoProjeto")?.remove();
     }
 }
 
