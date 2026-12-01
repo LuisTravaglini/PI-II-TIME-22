@@ -32,7 +32,9 @@ async function buscarDemandaComAcesso(req, res, id) {
         res.status(404).json({ mensagem: "Demanda não encontrada" });
         return null;
     }
-    if (!(await usuarioTemAcessoAoProjeto(req.usuario, demanda.PROJETO_ID))) {
+    // O responsável pela demanda sempre pode abri-la, mesmo sem vínculo com o projeto.
+    const ehResponsavel = demanda.RESPONSAVEL_ID === req.usuario.id;
+    if (!ehResponsavel && !(await usuarioTemAcessoAoProjeto(req.usuario, demanda.PROJETO_ID))) {
         res.status(403).json({ mensagem: "Você não tem acesso a esta demanda." });
         return null;
     }
