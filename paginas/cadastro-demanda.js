@@ -109,7 +109,11 @@ formulario.addEventListener("submit", async function (event) {
         formularioValido = false;
     }
 
-    if (prazo !== "") {
+<<<<<<< Updated upstream
+        if (prazo !== "") {
+=======
+       if (prazo !== "") {
+>>>>>>> Stashed changes
         const dataPrazo = new Date(`${prazo}T00:00:00`);
         const hoje = new Date();
 
@@ -118,8 +122,12 @@ formulario.addEventListener("submit", async function (event) {
         if (Number.isNaN(dataPrazo.getTime()) || dataPrazo < hoje) {
             mostrarErro(campoPrazo, erroPrazo, "O prazo não pode ser uma data anterior a hoje.");
             formularioValido = false;
+        } else if (dataPrazo.getDay() === 0 || dataPrazo.getDay() === 6) {
+            // 0 = domingo, 6 = sábado
+            mostrarErro(campoPrazo, erroPrazo, "O prazo não pode cair em sábado ou domingo.");
+            formularioValido = false;
         }
-    }
+    }   
 
     if (!formularioValido) {
         return;

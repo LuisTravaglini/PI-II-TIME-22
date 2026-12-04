@@ -31,6 +31,11 @@ function dataValida(data) {
         && dataConvertida.getUTCMonth() === mes - 1
         && dataConvertida.getUTCDate() === dia;
 }
+// Sábado (6) e domingo (0) não são aceitos como prazo. A data vem como AAAA-MM-DD, lida em UTC.
+function ehFimDeSemana(data) {
+    const diaDaSemana = new Date(`${data}T00:00:00Z`).getUTCDay();
+    return diaDaSemana === 0 || diaDaSemana === 6;
+}
 
 router.get("/projetos", async (req, res) => {
     try { return res.status(200).json(await buscarProjetosDoUsuario(req.usuario)); }
@@ -118,13 +123,14 @@ async function salvarDemanda(req, res) {
         }
     }
 
-    if (prazo !== undefined && prazo !== null && prazo !== "" && !dataValida(prazo)) {
-        return res.status(400).json({
-            erro: "O prazo deve estar no formato AAAA-MM-DD e conter uma data válida."
-        });
-    }
-
+<<<<<<< Updated upstream
+        if (prazo) {
+=======
     if (prazo) {
+>>>>>>> Stashed changes
+        if (ehFimDeSemana(prazo)) {
+            return res.status(400).json({ erro: "O prazo não pode cair em sábado ou domingo." });
+        }
         try {
             const feriado = await verificarFeriado(prazo);
             if (feriado) {
@@ -132,8 +138,8 @@ async function salvarDemanda(req, res) {
             }
         } catch (erro) {
             return res.status(503).json({ erro: "Não foi possível verificar os feriados. Tente novamente." });
+         }
         }
-    }
 
     const dados = {
         titulo: String(titulo).trim(),
